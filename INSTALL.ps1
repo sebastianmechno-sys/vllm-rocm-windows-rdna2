@@ -295,6 +295,8 @@ if (-not $SkipModel) {
 
 # -------------------------------------------------------- 5. bench config ---
 $kernelsDir = if ($P) { $P + $v.kernels_dir.Substring(2) } else { $v.kernels_dir }
+# the .pyd is in a gemv_w4_hip subfolder (see kernels\build_kernels.ps1)
+$kernelsDir = Join-Path $kernelsDir "gemv_w4_hip"
 if ($modelDir) {
 @"
 @echo off
