@@ -34,8 +34,8 @@ echo ============================================================
 echo   [2/3] GPU raw FP16 power ^(native rocblas-bench, 4096^3 GEMM^)
 echo   RX 6750 XT reference: ~26 TFLOPS ^(25900+ Gflops^)
 echo ============================================================
-"C:\TheRock\ROCM_VLLM_RUNTIME\bin\rocblas-bench\rocblas-bench.exe" -f gemm -r f16_r -m 4096 -n 4096 -k 4096 -i 10
-if errorlevel 1 ( echo [2/3] FAILED & pause & exit /b 1 )
+"C:\TheRock\ROCM_VLLM_RUNTIME\bin\rocblas-bench.exe" -f gemm -r f16_r -m 4096 -n 4096 -k 4096 -i 10
+if %errorlevel% neq 0 ( echo [2/3] FAILED & pause & exit /b 1 )
 
 echo.
 echo ============================================================
